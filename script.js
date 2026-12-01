@@ -1,0 +1,440 @@
+// ===== Portfolio data =====
+// Numbers come from the clients' Meta Ads Manager statements.
+
+const CASE_STUDIES = [
+  {
+    id: 'claramount',
+    client: 'Claramount',
+    title: 'Lead generation & ad recall',
+    type: 'India & NRI audiences',
+    dates: 'Jul–Aug 2026',
+    goal: 'Collect enquiries through Meta lead forms and build brand recall',
+    currency: '₹',
+    spend: 63501.77,
+    reach: 2745881,
+    views: 3983761,
+    frequency: 1.45,
+    result: { value: '585', label: 'leads from forms' },
+    costPer: '₹94.63 per lead',
+    summary: 'Claramount needed a steady flow of enquiries. We ran two campaigns side by side: a lead campaign with instant forms, aimed at people in India and at NRIs (Indians living abroad), and a low-cost ad recall campaign so millions of people would see and remember the brand.',
+    points: [
+      '585 leads in total from Meta lead forms, at ₹94.63 each on average.',
+      'In India the average cost per lead was ₹62.68. The cheapest ad, "Creative 2", brought in 149 leads at just ₹41.88 each.',
+      '"Model v2" was the main lead ad, bringing in 391 leads.',
+      'NRI audiences abroad are smaller and cost more to reach: 30 leads at ₹685.81 each.',
+      'The ad recall campaign reached 2.1 million people for ₹8,142. Meta estimates 90,200 of them would remember the ad, at about 9 paise each.'
+    ],
+    creatives: [
+      { name: 'Model v2 (leads, India)', reach: 457545, views: 645101, spend: 27180.76 },
+      { name: 'Model v3 (leads, NRI)', reach: 22870, views: 39665, spend: 15225.86 },
+      { name: 'Creative 2 (leads, India)', reach: 104486, views: 146328, spend: 6240.43 },
+      { name: 'Model v2 (ad recall)', reach: 1071328, views: 1344133, spend: 3354.74 },
+      { name: 'Model v1 (ad recall)', reach: 1229432, views: 1639505, spend: 3351.74 }
+    ],
+    statements: [
+      { title: 'Leads campaign, India ad set: ₹34,785.47 · 555 leads at ₹62.68', rows: [
+        ['Model v2 Leads', 27180.76, 457545, 645101, '391 leads (₹69.52 each)'],
+        ['Creative 2', 6240.43, 104486, 146328, '149 leads (₹41.88 each)'],
+        ['Faiz bhai Leads', 944.88, 9796, 11328, '10 leads (₹94.49 each)'],
+        ['Model v4 Lead', 419.40, 8046, 9691, '5 leads (₹83.88 each)']
+      ]},
+      { title: 'Leads campaign, NRI ad set: ₹20,574.23 · 30 leads at ₹685.81', rows: [
+        ['Model v3 Leads', 15225.86, 22870, 39665, '21 leads (₹725.04 each)'],
+        ['Model v1 Leads', 4991.25, 7719, 10370, '9 leads (₹554.58 each)'],
+        ['Creative 1', 357.12, 4190, 4937, '–']
+      ]},
+      { title: 'Ad recall campaign: ₹8,142.07 · 90,200 est. ad recall lift at ₹0.09', rows: [
+        ['Model v2', 3354.74, 1071328, 1344133, '42,800 recall lift (₹0.08 each)'],
+        ['Model v1', 3351.74, 1229432, 1639505, '54,500 recall lift (₹0.06 each)'],
+        ['vfx', 194.94, 50882, 63865, '2,140 recall lift (₹0.09 each)'],
+        ['NRI V1', 1240.65, 46349, 68838, '1,660 recall lift (₹0.75 each)']
+      ]}
+    ],
+    report: 'assets/reports/claramount-meta-report.png'
+  },
+  {
+    id: 'kitchen-digital',
+    client: 'The Kitchen Digital',
+    title: 'Christmas & New Year events',
+    type: 'Restaurant · London',
+    dates: 'Dec 2025',
+    goal: 'Fill holiday events and hire kitchen staff',
+    currency: '£',
+    spend: 428.23,
+    reach: 49845,
+    views: 79718,
+    frequency: 1.58,
+    result: { value: '1,420', label: 'event RSVPs & enquiries' },
+    costPer: '30p per RSVP',
+    summary: 'A London restaurant wanted to fill its Christmas Eve and New Year\'s Eve events. We ran the campaign in two parts: first to build interest, then to scale up and remind people who had already seen the ads.',
+    points: [
+      'A DJ teaser reel became the top ad, with 31,700+ views on its own.',
+      'A small hiring ad in Chiswick cost just £20.98 and brought in 15+ local CVs in under 10 days.',
+      'Reach grew from about 10,000 people in the first half of December to nearly 40,000 in the second half.',
+      'Each person saw the ads about 1.6 times on average, enough to remember them without getting annoyed.'
+    ],
+    creatives: [
+      { name: 'DJ Enigmaa teaser reel', reach: 16568, views: 31753, spend: 210.50, url: 'https://www.instagram.com/reel/DR7FsAiDb1j/' },
+      { name: 'Christmas Eve dinner', reach: 11300, views: 15932, spend: 121.00, url: 'https://www.instagram.com/reel/DSM8Rr2jfyK/' },
+      { name: 'Kitchen hiring ad', reach: 3846, views: 4000, spend: 20.98, url: 'https://www.instagram.com/reel/DXhDhrzCHRN/' }
+    ],
+    audience: [
+      ['Women 25–34', 28], ['Men 25–34', 24], ['Women 18–24', 22], ['Men 18–24', 18], ['Women 35–44', 5], ['Women 45+', 3]
+    ],
+    statements: [
+      { title: 'Part 1: Dec 1–15, 2025', rows: [
+        ['New Year\'s Eve DJ Enigmaa', 100.02, 6577, 11932, 'Ad recall lift of 5.1%'],
+        ['Kitchen hiring (Chiswick)', 20.98, 3846, 4000, '15+ CVs submitted']
+      ]},
+      { title: 'Part 2: Dec 16–31, 2025', rows: [
+        ['Enigmaa Celebration (main reel)', 279.61, 20486, 38786, '1,120 event RSVPs'],
+        ['New Year\'s Eve, 29 Dec (support)', 27.62, 18936, 25000, '300 RSVPs']
+      ]}
+    ]
+  },
+  {
+    id: 'pinnova',
+    client: 'Pinnova London',
+    title: '30% off holiday offer',
+    type: 'Restaurant · London',
+    dates: 'Dec 2025',
+    goal: 'Get people to claim a holiday discount',
+    currency: '£',
+    spend: 379.90,
+    reach: 91772,
+    views: 198412,
+    frequency: 2.17,
+    result: { value: '2,840', label: 'offer clicks' },
+    costPer: '13p per click',
+    summary: 'Pinnova wanted more diners over the holidays. We built the campaign around a bold "30% off" reel, then added a Christmas menu ad for people who had already visited the website.',
+    points: [
+      'The "30% off" reel did most of the work: 171,000+ of the 198,000 total views.',
+      'The Christmas menu ad was shown to warm audiences only, about 1.4 times each, as a gentle reminder.',
+      'Each offer click cost about 13p.'
+    ],
+    creatives: [
+      { name: '30% off holiday reel', reach: 80516, views: 171553, spend: 333.90, url: 'https://www.instagram.com/reel/DQy3QRUgnfx/' },
+      { name: 'Christmas menu & dining room', reach: 19207, views: 26859, spend: 46.00, url: 'https://www.instagram.com/reel/DP8yMzgAuAv/' }
+    ],
+    audience: [
+      ['Women 25–34', 42], ['Men 25–34', 22], ['Women 18–24', 15], ['Women 35–44', 14], ['Women 45+', 7]
+    ],
+    statements: [
+      { title: 'Phase 1: Dec 1–15, 2025', rows: [
+        ['30% discount poster', 210.09, 43044, 100500, '2,100 offer clicks'],
+        ['Christmas set menu', 3.42, 1554, 1738, '40 menu views']
+      ]},
+      { title: 'Phase 2: Dec 16–25, 2025', rows: [
+        ['30% discount poster', 123.81, 37472, 71053, '1,510 clicks'],
+        ['Christmas set menu (scaled)', 42.58, 17653, 25121, '340 clicks']
+      ]}
+    ]
+  },
+  {
+    id: 'indiawaale',
+    client: 'Indiawaale',
+    title: 'Christmas brand awareness',
+    type: 'Indian restaurant · London',
+    dates: 'Dec 2025',
+    goal: 'Make more local people know and remember the brand',
+    currency: '£',
+    spend: 182.08,
+    reach: 52219,
+    views: 103617,
+    frequency: 1.98,
+    result: { value: '103,617', label: 'ad views' },
+    costPer: '£1.76 per 1,000 views',
+    summary: 'Indiawaale wanted to stand out in a busy December. We put almost the whole budget behind one strong Christmas menu reel and added a small greeting ad as a reminder.',
+    points: [
+      '97% of the budget (£177.52) went to the Christmas menu reel, which reached 51,000+ people.',
+      'People saw the ads about twice each, enough to remember the brand without getting tired of it.',
+      'Over 100,000 views for under £185.'
+    ],
+    creatives: [
+      { name: 'Christmas set menu reel', reach: 51322, views: 100719, spend: 177.52, url: 'https://www.instagram.com/reel/DRpJNrXgmC3/' },
+      { name: 'Christmas greeting', reach: 2466, views: 2898, spend: 4.56, url: 'https://www.instagram.com/reel/DRcXHlbAjcW/' }
+    ],
+    audience: [
+      ['Women 25–34', 38], ['Men 25–34', 30], ['Women 18–24', 12], ['Men 18–24', 10], ['Women 35–44', 6], ['Men 45+', 4]
+    ],
+    statements: [
+      { title: 'Dec 1–31, 2025', rows: [
+        ['Christmas set menu (main reel)', 177.52, 51322, 100719, 'Ad recall lift of 8.2%'],
+        ['Celebrate Christmas (greeting)', 4.56, 2466, 2898, 'Brand reminder']
+      ]}
+    ]
+  },
+  {
+    id: 'mothers-day',
+    client: 'Local restaurant',
+    title: 'Mother\'s Day bookings',
+    type: 'Restaurant · UK',
+    dates: 'Mar–May 2025',
+    goal: 'Get Mother\'s Day table bookings',
+    currency: '£',
+    spend: 67.32,
+    reach: 18280,
+    views: 24500,
+    frequency: 1.34,
+    result: { value: '130', label: 'website clicks & phone bookings' },
+    costPer: '27p per website click',
+    summary: 'A local restaurant wanted Mother\'s Day bookings on a very small budget. We split it into two ads: one to send people to the website, and one with a "Call now" button for direct phone bookings.',
+    points: [
+      '127 website clicks at just 27p each.',
+      '3 phone table bookings at about £11.20 per call.',
+      'Ads shown only to people within 5 miles, aged 25–45, the people most likely to book for their mum.'
+    ],
+    creatives: [
+      { name: 'Mother\'s Day story reel', reach: 12400, views: 16500, spend: 33.71, url: 'https://www.instagram.com/reel/DNsuVYcRKbN/' },
+      { name: 'Chef\'s "Call to book" reel', reach: 5880, views: 8000, spend: 33.61, url: 'https://www.instagram.com/reel/DUdSLO0DOTC/' }
+    ],
+    audience: [
+      ['Women 25–34', 45], ['Women 35–44', 25], ['Men 25–34', 15], ['Men 35–44', 10], ['Women 45+', 5]
+    ],
+    statements: [
+      { title: 'Mar 15 – May 14, 2025', rows: [
+        ['Mother\'s Day story (website clicks)', 33.71, 12400, 16500, '127 website clicks'],
+        ['Call-to-book (phone calls)', 33.61, 5880, 8000, '3 reservations']
+      ]}
+    ]
+  }
+];
+
+const REELS = [
+  { title: 'DJ night event teaser', metric: '31.7K views', note: 'Top ad for The Kitchen Digital\'s holiday events', category: 'Events', url: 'https://www.instagram.com/reel/DR7FsAiDb1j/' },
+  { title: '30% off holiday offer', metric: '171.5K views', note: 'Main money-maker for Pinnova London', category: 'Offers', url: 'https://www.instagram.com/reel/DQy3QRUgnfx/' },
+  { title: 'Christmas set menu', metric: '100K+ views', note: 'Indiawaale\'s Christmas awareness reel', category: 'Food & menus', url: 'https://www.instagram.com/reel/DRpJNrXgmC3/' },
+  { title: 'Christmas menu & dining room', metric: '26.8K views', note: 'Reminder ad for Pinnova website visitors', category: 'Food & menus', url: 'https://www.instagram.com/reel/DP8yMzgAuAv/' },
+  { title: 'Mother\'s Day story', metric: '16.5K views', note: '127 website clicks at 27p each', category: 'Events', url: 'https://www.instagram.com/reel/DNsuVYcRKbN/' },
+  { title: 'Christmas feast teaser', metric: '15.9K views', note: 'Close-up food shots for early table bookings', category: 'Food & menus', url: 'https://www.instagram.com/reel/DSM8Rr2jfyK/' },
+  { title: 'Launch countdown', metric: '15K+ views', note: '45+ early RSVPs using a countdown hook', category: 'Events', url: 'https://www.instagram.com/reel/DVk_g-sCCON/' },
+  { title: 'Menu launch & plating', metric: '12K+ views', note: 'Close-up plating shots for a premium look', category: 'Food & menus', url: 'https://www.instagram.com/reel/DTDVwBEgros/' },
+  { title: 'Chef\'s "Call to book"', metric: '8K views', note: 'Brought in direct phone bookings', category: 'Offers', url: 'https://www.instagram.com/reel/DUdSLO0DOTC/' },
+  { title: 'Kitchen team hiring', metric: '4K views', note: '15+ local CVs for £20.98', category: 'Brand & hiring', url: 'https://www.instagram.com/reel/DXhDhrzCHRN/' },
+  { title: 'Christmas greeting', metric: '2.8K views', note: 'Small reminder ad for Indiawaale', category: 'Brand & hiring', url: 'https://www.instagram.com/reel/DRcXHlbAjcW/' }
+];
+
+const WHATSAPP = '919322867229';
+const EMAIL = 'yashwantnrathod@gmail.com';
+
+// ===== Helpers =====
+const fmt = n => n.toLocaleString('en-GB');
+const money = (c, n) => c + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const short = n => {
+  if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+  if (n >= 1000) return (n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, '') + 'K';
+  return String(n);
+};
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+// ===== Results cards =====
+function renderResults() {
+  const grid = document.getElementById('results-grid');
+  grid.innerHTML = CASE_STUDIES.map(c => `
+    <button type="button" class="result-card" data-id="${c.id}" aria-haspopup="dialog">
+      <div class="result-top">
+        <span class="badge">${esc(c.client)}</span>
+        <span class="date">${esc(c.dates)}</span>
+      </div>
+      <h3>${esc(c.title)}</h3>
+      <p class="goal">Goal: ${esc(c.goal)}</p>
+      <div class="flow">
+        <div><span>Spent</span><strong>${c.currency}${fmt(Math.round(c.spend))}</strong></div>
+        <div><span>Reached</span><strong>${short(c.reach)}</strong><span>people</span></div>
+        <div class="highlight"><span>Got</span><strong>${c.result.value}</strong><span>${esc(c.result.label)}</span></div>
+      </div>
+      <span class="more">See full case study →</span>
+    </button>
+  `).join('') + `
+    <a href="#contact" class="result-card result-cta">
+      <img src="assets/logo.png" alt="" width="70" height="91" />
+      <h3>Your brand next?</h3>
+      <p class="goal">Get a free review of your ads and a simple plan to bring in more customers.</p>
+      <span class="more">Start a project →</span>
+    </a>`;
+
+  grid.addEventListener('click', e => {
+    const card = e.target.closest('button.result-card');
+    if (card) openCase(card.dataset.id);
+  });
+}
+
+// ===== Case study popup =====
+const modal = document.getElementById('case-modal');
+const modalBody = document.getElementById('modal-body');
+
+function openCase(id) {
+  const c = CASE_STUDIES.find(x => x.id === id);
+  if (!c) return;
+  const maxShare = c.audience ? Math.max(...c.audience.map(a => a[1])) : 1;
+  modalBody.innerHTML = `
+    <span class="badge">${esc(c.client)} · ${esc(c.type)}</span>
+    <h2 id="modal-title" style="margin-top:12px">${esc(c.title)}</h2>
+    <p class="summary">${esc(c.summary)}</p>
+
+    <div class="kpis">
+      <div><strong>${money(c.currency, c.spend)}</strong><span>Ad budget spent</span></div>
+      <div><strong>${fmt(c.reach)}</strong><span>People reached</span></div>
+      <div><strong>${fmt(c.views)}</strong><span>Ad views</span></div>
+      <div><strong>${c.result.value}</strong><span>${esc(c.result.label)}</span></div>
+    </div>
+    <p style="margin-top:10px;color:var(--muted);font-size:.9rem">Cost: ${esc(c.costPer)} · Each person saw the ads ${c.frequency} times on average</p>
+
+    <h3>What worked</h3>
+    <ul class="points">${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+
+    <h3>The ads</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Ad</th><th>Spent</th><th>Reached</th><th>Views</th><th></th></tr></thead>
+      <tbody>${c.creatives.map(a => `
+        <tr><td>${esc(a.name)}</td><td>${money(c.currency, a.spend)}</td><td>${fmt(a.reach)}</td><td>${fmt(a.views)}</td>
+        <td>${a.url ? `<a href="${a.url}" target="_blank" rel="noopener">Watch ↗</a>` : ''}</td></tr>`).join('')}
+      </tbody>
+    </table></div>
+
+    ${c.audience ? `
+    <h3>Who saw the ads</h3>
+    <div class="bars">${c.audience.map(([label, pct]) => `
+      <div class="bar-row"><span>${esc(label)}</span><div class="bar"><i style="width:${(pct / maxShare) * 100}%"></i></div><strong>${pct}%</strong></div>`).join('')}
+    </div>` : ''}
+
+    <h3>From the Meta ad report</h3>
+    ${c.statements.map(s => `
+      <p style="font-weight:700;margin:14px 0 6px">${esc(s.title)}</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Ad</th><th>Spent</th><th>Reached</th><th>Views</th><th>Result</th></tr></thead>
+        <tbody>${s.rows.map(r => `
+          <tr><td>${esc(r[0])}</td><td>${money(c.currency, r[1])}</td><td>${fmt(r[2])}</td><td>${fmt(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('')}
+        </tbody>
+      </table></div>`).join('')}
+
+    ${c.report ? `
+    <h3>Original Meta Ads Manager report</h3>
+    <a href="${c.report}" target="_blank" rel="noopener" class="report-shot">
+      <img src="${c.report}" alt="Screenshot of the ${esc(c.client)} report in Meta Ads Manager" loading="lazy" />
+      <span>Open full size ↗</span>
+    </a>` : ''}
+
+    <p style="margin-top:28px"><a href="#contact" class="btn" data-close>Want results like this? Talk to OBE Studio</a></p>
+  `;
+  if (typeof modal.showModal === 'function') modal.showModal();
+  else modal.setAttribute('open', '');
+  modalBody.scrollTop = 0;
+}
+
+function closeModal() {
+  if (typeof modal.close === 'function') modal.close();
+  else modal.removeAttribute('open');
+}
+
+document.getElementById('modal-close').addEventListener('click', closeModal);
+modal.addEventListener('click', e => {
+  if (e.target === modal || e.target.closest('[data-close]')) closeModal();
+});
+
+// ===== Reels =====
+let activeCategory = 'All';
+
+function renderFilters() {
+  const cats = ['All', ...new Set(REELS.map(r => r.category))];
+  const box = document.getElementById('reel-filters');
+  box.innerHTML = cats.map(c => `<button type="button" class="filter" aria-pressed="${c === activeCategory}">${esc(c)}</button>`).join('');
+  box.onclick = e => {
+    const b = e.target.closest('.filter');
+    if (!b) return;
+    activeCategory = b.textContent;
+    renderFilters();
+    renderReels();
+  };
+}
+
+function renderReels() {
+  const list = REELS.filter(r => activeCategory === 'All' || r.category === activeCategory);
+  document.getElementById('reels-grid').innerHTML = list.map(r => `
+    <a class="reel" href="${r.url}" target="_blank" rel="noopener" aria-label="Watch ${esc(r.title)} on Instagram">
+      <div class="reel-cover">
+        <span class="tag">${esc(r.category)}</span>
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+        <span class="metric">${esc(r.metric)}</span>
+      </div>
+      <div class="reel-info">
+        <h3>${esc(r.title)}</h3>
+        <p>${esc(r.note)}</p>
+      </div>
+    </a>
+  `).join('');
+}
+
+// ===== Mobile menu =====
+const toggle = document.querySelector('.menu-toggle');
+const nav = document.getElementById('main-nav');
+toggle.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+});
+nav.addEventListener('click', e => {
+  if (e.target.closest('a')) {
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+  }
+});
+
+// ===== Contact form: opens WhatsApp or email with the message filled in =====
+document.getElementById('contact-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const form = e.target;
+  if (!form.reportValidity()) return;
+  const via = e.submitter?.dataset.via || 'whatsapp';
+  const fields = form.elements;
+  const name = fields.namedItem('name').value.trim();
+  const business = fields.namedItem('business').value.trim();
+  const message = fields.namedItem('message').value.trim();
+  const text = `Hi OBE Studio, I'm ${name}${business ? ' from ' + business : ''}.\n\n${message}`;
+  if (via === 'email') {
+    const subject = `OBE Studio enquiry from ${name}`;
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+  } else {
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  }
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+renderResults();
+renderFilters();
+renderReels();
+
+// ===== Reveal on scroll =====
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealEls = document.querySelectorAll('.reveal, .result-card');
+if ('IntersectionObserver' in window && !reduce) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+} else {
+  revealEls.forEach(el => el.classList.add('in'));
+}
+
+// ===== Count-up stats =====
+const statEls = document.querySelectorAll('.stats [data-count]');
+if ('IntersectionObserver' in window && !reduce) {
+  const so = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target; so.unobserve(el);
+      const target = parseFloat(el.dataset.count), dec = String(el.dataset.count).includes('.') ? 1 : 0;
+      const suffix = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
+      const tick = now => {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        const v = target * e;
+        el.textContent = (dec ? v.toFixed(1) : Math.round(v).toLocaleString('en-GB')) + suffix;
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.5 });
+  statEls.forEach(el => so.observe(el));
+}
