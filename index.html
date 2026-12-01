@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
 
   <!-- ===== Header ===== -->
   <header class="site-header" id="top">
@@ -46,19 +48,19 @@
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-text">
-          <p class="eyebrow"><span class="dot"></span> Meta Ads &amp; Reels Studio</p>
-          <h1>Ads that <span class="chrome">melt</span> the scroll.<br />Results that don't.</h1>
+          <p class="eyebrow"><span class="dot"></span> Meta Ads &amp; Reels for <span class="rotator" id="rotator">restaurants</span></p>
+          <h1 class="split"><span class="w">Ads</span> <span class="w">that</span> <span class="w chrome">melt</span> <span class="w">the</span> <span class="w">scroll.</span><br /><span class="w">Results</span> <span class="w">that</span> <span class="w">don't.</span></h1>
           <p class="lead">
             OBE Studio plans, creates and runs Instagram &amp; Facebook ads for restaurants, events and
             local brands in the UK and India. We care about the numbers a business owner counts:
             bookings, calls, enquiries and sales.
           </p>
           <div class="hero-actions">
-            <a href="#contact" class="btn">Get a free ad review</a>
-            <a href="#results" class="btn btn-ghost">See our results</a>
+            <a href="#contact" class="btn magnetic">Get a free ad review</a>
+            <a href="#estimate" class="btn btn-ghost magnetic">What can my budget do? ↓</a>
           </div>
         </div>
-        <div class="hero-logo" aria-hidden="true">
+        <div class="hero-logo" id="hero-logo" aria-hidden="true">
           <div class="logo-orbit"></div>
           <img src="assets/logo.png" alt="" width="236" height="308" />
         </div>
@@ -91,7 +93,7 @@
         <p class="section-lead">You run the business. We run the ads, from first idea to final report.</p>
 
         <div class="cards-3">
-          <article class="card reveal">
+          <article class="card reveal spot">
             <div class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>
             </div>
@@ -99,7 +101,7 @@
             <h3>Campaigns that bring customers</h3>
             <p>We set up and run Instagram and Facebook campaigns aimed at real actions: table bookings, phone calls, event sign-ups and website sales.</p>
           </article>
-          <article class="card reveal">
+          <article class="card reveal spot">
             <div class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
             </div>
@@ -107,7 +109,7 @@
             <h3>Reels that stop the scroll</h3>
             <p>We plan short videos with a strong first 2–3 seconds, so people stop and watch. Then we test versions until we find the winner.</p>
           </article>
-          <article class="card reveal">
+          <article class="card reveal spot">
             <div class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/></svg>
             </div>
@@ -130,8 +132,37 @@
       </div>
     </section>
 
+    <!-- ===== Budget estimator ===== -->
+    <section class="section" id="estimate">
+      <div class="container">
+        <p class="eyebrow">Budget estimator</p>
+        <h2>What could <span class="chrome">your budget</span> do?</h2>
+        <p class="section-lead">Drag the slider. We'll show what a similar budget achieved in our past campaigns.</p>
+
+        <div class="estimator spot">
+          <div class="est-controls">
+            <div class="currency" role="group" aria-label="Currency">
+              <button type="button" class="cur" data-cur="GBP" aria-pressed="true">£ UK</button>
+              <button type="button" class="cur" data-cur="INR" aria-pressed="false">₹ India</button>
+            </div>
+            <label class="est-label" for="budget">Monthly ad budget</label>
+            <output class="est-budget" id="budget-out" for="budget">£500</output>
+            <input type="range" id="budget" min="100" max="2000" step="50" value="500" />
+            <div class="est-range"><span id="range-min">£100</span><span id="range-max">£2,000</span></div>
+            <a href="#contact" class="btn magnetic" id="est-cta">Plan my campaign →</a>
+          </div>
+          <div class="est-results" aria-live="polite">
+            <div class="est-card"><span>People reached</span><strong id="est-reach">100,000</strong><i class="est-bar"><b id="bar-reach"></b></i></div>
+            <div class="est-card"><span>Ad views</span><strong id="est-views">190,000</strong><i class="est-bar"><b id="bar-views"></b></i></div>
+            <div class="est-card hl"><span id="est-result-label">Clicks, RSVPs &amp; calls</span><strong id="est-result">2,500</strong><i class="est-bar"><b id="bar-result"></b></i></div>
+            <p class="est-note" id="est-note">Estimates use the average results of our UK campaigns on this page. Real results depend on your offer, area and creative.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== Work / Reels ===== -->
-    <section class="section" id="work">
+    <section class="section section-alt" id="work">
       <div class="container">
         <p class="eyebrow">Work</p>
         <h2>Reels we made <span class="chrome">&amp; ran as ads</span></h2>
@@ -143,7 +174,7 @@
     </section>
 
     <!-- ===== Watch reels ===== -->
-    <section class="section section-alt" id="reels">
+    <section class="section" id="reels">
       <div class="container">
         <div class="watch-head">
           <div>
@@ -161,27 +192,27 @@
     </section>
 
     <!-- ===== Process ===== -->
-    <section class="section" id="process">
+    <section class="section section-alt" id="process">
       <div class="container">
         <p class="eyebrow">How we work</p>
         <h2>Simple, clear, <span class="chrome">4 steps</span></h2>
         <ol class="steps">
-          <li class="reveal">
+          <li class="reveal spot">
             <span class="step-num">01</span>
             <h3>Free review</h3>
             <p>We talk about your business, goals and budget. If you already run ads, we check what's working and what isn't.</p>
           </li>
-          <li class="reveal">
+          <li class="reveal spot">
             <span class="step-num">02</span>
             <h3>Plan &amp; create</h3>
             <p>A simple plan: who to reach, what to say, and which reels or images to make.</p>
           </li>
-          <li class="reveal">
+          <li class="reveal spot">
             <span class="step-num">03</span>
             <h3>Launch &amp; test</h3>
             <p>Ads go live. We test different hooks and keep the ones that bring the most results for the money.</p>
           </li>
-          <li class="reveal">
+          <li class="reveal spot">
             <span class="step-num">04</span>
             <h3>Report &amp; improve</h3>
             <p>Clear reports in plain English: what you spent and what you got back.</p>
@@ -201,9 +232,8 @@
           <h2>Hi, we're <span class="chrome">OBE Studio</span></h2>
           <p>
             A Meta ads and reels studio based in Panvel, Navi Mumbai, working with businesses in India and the UK.
-            Founded by <strong>Yashwant Rathod</strong>, who has spent 2.5 years planning and managing Instagram and
-            Facebook ads for restaurants, event venues and local brands, including work at the growth agency
-            <strong>Vision10x</strong>.
+            For 2.5 years we've planned, shot and managed Instagram and Facebook ads for restaurants,
+            event venues and local brands, across <strong>₹ and £ budgets</strong>, big and small.
           </p>
           <p>
             The melting smiley is the point: content that grabs attention fast, backed by ads that
@@ -242,7 +272,7 @@
             <li>
               <a href="mailto:yashwantnrathod@gmail.com" class="contact-item">
                 <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-                <span><small>Email</small>yashwantnrathod@gmail.com</span>
+                <span><small>Email</small>Send us an email</span>
               </a>
             </li>
             <li>
@@ -254,7 +284,7 @@
           </ul>
         </div>
 
-        <form class="contact-form" id="contact-form">
+        <form class="contact-form spot" id="contact-form">
           <h3>Tell us about your project</h3>
           <label>Your name
             <input type="text" name="name" required autocomplete="name" />
@@ -282,6 +312,11 @@
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
+
+  <a href="https://wa.me/919322867229" target="_blank" rel="noopener" class="float-wa" id="float-wa" aria-label="Chat with OBE Studio on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-3.9-1z"/></svg>
+    <span>Chat with us</span>
+  </a>
 
   <!-- Case study details dialog -->
   <dialog class="modal" id="case-modal" aria-labelledby="modal-title">

@@ -231,7 +231,7 @@ const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;
 function renderResults() {
   const grid = document.getElementById('results-grid');
   grid.innerHTML = CASE_STUDIES.map(c => `
-    <button type="button" class="result-card" data-id="${c.id}" aria-haspopup="dialog">
+    <button type="button" class="result-card spot tilt" data-id="${c.id}" aria-haspopup="dialog">
       <div class="result-top">
         <span class="badge">${esc(c.client)}</span>
         <span class="date">${esc(c.dates)}</span>
@@ -246,7 +246,7 @@ function renderResults() {
       <span class="more">See full case study →</span>
     </button>
   `).join('') + `
-    <a href="#contact" class="result-card result-cta">
+    <a href="#contact" class="result-card result-cta spot">
       <img src="assets/logo.png" alt="" width="70" height="91" />
       <h3>Your brand next?</h3>
       <p class="goal">Get a free review of your ads and a simple plan to bring in more customers.</p>
@@ -351,7 +351,7 @@ function renderFilters() {
 function renderReels() {
   const list = REELS.filter(r => activeCategory === 'All' || r.category === activeCategory);
   document.getElementById('reels-grid').innerHTML = list.map(r => `
-    <a class="reel" href="${r.url}" target="_blank" rel="noopener" aria-label="Watch ${esc(r.title)} on Instagram">
+    <a class="reel spot" href="${r.url}" target="_blank" rel="noopener" aria-label="Watch ${esc(r.title)} on Instagram">
       <div class="reel-cover">
         <span class="tag">${esc(r.category)}</span>
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
@@ -479,3 +479,151 @@ if ('IntersectionObserver' in window && !reduce) {
   }, { threshold: 0.5 });
   statEls.forEach(el => so.observe(el));
 }
+
+
+// ===================================================================
+// ===== Engagement layer ============================================
+// ===================================================================
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+// ----- Scroll progress + floating WhatsApp -----
+const bar = document.getElementById('progress-bar');
+const floatWa = document.getElementById('float-wa');
+function onScroll() {
+  const h = document.documentElement;
+  const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+  bar.style.transform = `scaleX(${p})`;
+  floatWa.classList.toggle('show', h.scrollTop > 700);
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// ----- Rotating word in hero -----
+const rot = document.getElementById('rotator');
+const words = ['restaurants', 'events', 'local brands', 'cafés & bars', 'new launches'];
+let wi = 0;
+if (!reduce) setInterval(() => {
+  rot.classList.add('out');
+  setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove('out'); }, 300);
+}, 2400);
+
+// ----- Spotlight glow that follows the mouse on cards -----
+document.addEventListener('pointermove', e => {
+  const el = e.target.closest && e.target.closest('.spot');
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  el.style.setProperty('--my', `${e.clientY - r.top}px`);
+}, { passive: true });
+
+if (finePointer && !reduce) {
+  // ----- Custom cursor -----
+  const cur = document.getElementById('cursor');
+  let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
+  document.body.classList.add('has-cursor');
+  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; cur.classList.add('on'); }, { passive: true });
+  document.addEventListener('pointerleave', () => cur.classList.remove('on'));
+  document.addEventListener('pointerover', e => {
+    const t = e.target.closest('a, button, input[type=range], .result-card, .reel');
+    cur.classList.toggle('big', !!t);
+    cur.dataset.label = t && (t.matches('.reel, .watch-poster') ? 'Play' : t.matches('.result-card:not(.result-cta)') ? 'Open' : '') || '';
+  });
+  (function loop() {
+    cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
+    cur.style.transform = `translate(${cx}px, ${cy}px)`;
+    requestAnimationFrame(loop);
+  })();
+
+  // ----- Hero logo follows the mouse -----
+  const logo = document.getElementById('hero-logo');
+  const hero = document.querySelector('.hero');
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    const dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
+    logo.style.transform = `perspective(800px) rotateY(${dx * 22}deg) rotateX(${-dy * 18}deg) translate(${dx * 20}px, ${dy * 14}px)`;
+  });
+  hero.addEventListener('pointerleave', () => { logo.style.transform = ''; });
+
+  // ----- 3D tilt on result cards -----
+  document.querySelectorAll('.tilt').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(900px) rotateY(${dx * 8}deg) rotateX(${-dy * 8}deg) translateY(-4px)`;
+    });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+  });
+
+  // ----- Magnetic buttons -----
+  document.querySelectorAll('.magnetic, .main-nav .btn').forEach(b => {
+    b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+}
+
+// ----- Budget estimator -----
+// Rates are averages from the case studies on this page.
+// UK: 4 campaigns, £1,057.53 spent, 212,116 reached, 406,247 views;
+//     results (RSVPs, offer clicks, website clicks & calls) 4,390 from £875.45.
+// India: Claramount, ₹63,501.77 spent, 2,745,881 reached, 3,983,761 views, 585 leads.
+const EST = {
+  GBP: { sym: '£', min: 100, max: 2000, step: 50, def: 500, reach: 212116 / 1057.53, views: 406247 / 1057.53, result: 4390 / 875.45,
+         label: 'Clicks, RSVPs & calls', note: 'Estimates use the average results of our UK restaurant and event campaigns on this page.' },
+  INR: { sym: '₹', min: 10000, max: 200000, step: 5000, def: 50000, reach: 2745881 / 63501.77, views: 3983761 / 63501.77, result: 585 / 63501.77,
+         label: 'Leads from forms', note: 'Estimates use the average results of our India lead campaign on this page.' }
+};
+let curKey = 'GBP';
+const range = document.getElementById('budget');
+const $ = id => document.getElementById(id);
+const nfmt = (n, c) => c === 'INR' ? Math.round(n).toLocaleString('en-IN') : Math.round(n).toLocaleString('en-GB');
+const shown = { reach: 0, views: 0, result: 0 };
+let animId;
+
+function updateEstimate(animate = true) {
+  const c = EST[curKey], b = +range.value;
+  $('budget-out').textContent = c.sym + nfmt(b, curKey);
+  range.style.setProperty('--fill', `${((b - c.min) / (c.max - c.min)) * 100}%`);
+  const target = { reach: b * c.reach, views: b * c.views, result: b * c.result };
+  const maxT = { reach: c.max * c.reach, views: c.max * c.views, result: c.max * c.result };
+  ['reach', 'views', 'result'].forEach(k => { $('bar-' + k).style.width = `${(target[k] / maxT[k]) * 100}%`; });
+  $('est-result-label').textContent = c.label;
+  $('est-note').textContent = c.note + ' Real results depend on your offer, area and creative.';
+  $('est-cta').dataset.msg = `Hi, I'd like a campaign plan for a budget of about ${c.sym}${nfmt(b, curKey)} a month.`;
+  cancelAnimationFrame(animId);
+  const from = { ...shown }, t0 = performance.now(), dur = animate && !reduce ? 450 : 0;
+  const tick = now => {
+    const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
+    ['reach', 'views', 'result'].forEach(key => {
+      shown[key] = from[key] + (target[key] - from[key]) * e;
+      const v = shown[key], r = v >= 10000 ? 1000 : v >= 1000 ? 100 : 10;
+      $('est-' + key).textContent = '~' + nfmt(Math.round(v / r) * r, curKey);
+    });
+    if (k < 1) animId = requestAnimationFrame(tick);
+  };
+  animId = requestAnimationFrame(tick);
+}
+
+function setCurrency(key) {
+  curKey = key;
+  const c = EST[key];
+  Object.assign(range, { min: c.min, max: c.max, step: c.step });
+  range.value = c.def;
+  $('range-min').textContent = c.sym + nfmt(c.min, key);
+  $('range-max').textContent = c.sym + nfmt(c.max, key);
+  document.querySelectorAll('.cur').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cur === key)));
+  updateEstimate();
+}
+
+document.querySelectorAll('.cur').forEach(b => b.addEventListener('click', () => setCurrency(b.dataset.cur)));
+range.addEventListener('input', () => updateEstimate());
+$('est-cta').addEventListener('click', e => {
+  const ta = document.querySelector('#contact-form textarea');
+  if (ta && !ta.value.trim()) ta.value = e.currentTarget.dataset.msg;
+});
+setCurrency('GBP');
+
+// ----- Hero words animate in -----
+requestAnimationFrame(() => document.body.classList.add('loaded'));
