@@ -365,6 +365,46 @@ function renderReels() {
   `).join('');
 }
 
+// ===== Watch reels (playable Instagram embeds) =====
+function reelId(url) { const m = url.match(/\/reel\/([^/?#]+)/); return m ? m[1] : ''; }
+
+function renderWatch() {
+  const track = document.getElementById('watch-track');
+  track.innerHTML = REELS.map(r => {
+    const id = reelId(r.url);
+    return `
+    <figure class="watch-item">
+      <div class="watch-frame" data-id="${esc(id)}">
+        <button type="button" class="watch-poster" aria-label="Play ${esc(r.title)}">
+          <img src="assets/logo.png" alt="" width="60" height="78" loading="lazy" />
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+          <span class="metric">${esc(r.metric)}</span>
+        </button>
+      </div>
+      <figcaption>
+        <strong>${esc(r.title)}</strong>
+        <span>${esc(r.note)}</span>
+        <a href="${r.url}" target="_blank" rel="noopener">Open on Instagram ↗</a>
+      </figcaption>
+    </figure>`;
+  }).join('');
+
+  // Swap the poster for the Instagram player when tapped
+  track.addEventListener('click', e => {
+    const btn = e.target.closest('.watch-poster');
+    if (!btn) return;
+    const frame = btn.parentElement;
+    const id = frame.dataset.id;
+    const title = btn.getAttribute('aria-label').replace(/^Play /, '');
+    frame.innerHTML = `<iframe src="https://www.instagram.com/reel/${encodeURIComponent(id)}/embed/" title="${esc(title)} (Instagram reel)" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen scrolling="no"></iframe>`;
+    frame.classList.add('playing');
+  });
+
+  const step = () => (track.querySelector('.watch-item')?.offsetWidth || 320) + 20;
+  document.getElementById('watch-prev').addEventListener('click', () => track.scrollBy({ left: -step() * 2, behavior: 'smooth' }));
+  document.getElementById('watch-next').addEventListener('click', () => track.scrollBy({ left: step() * 2, behavior: 'smooth' }));
+}
+
 // ===== Mobile menu =====
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.getElementById('main-nav');
@@ -405,6 +445,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 renderResults();
 renderFilters();
 renderReels();
+renderWatch();
 
 // ===== Reveal on scroll =====
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
