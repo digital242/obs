@@ -141,14 +141,16 @@
 
         <div class="estimator spot">
           <div class="est-controls">
-            <div class="currency" role="group" aria-label="Currency">
-              <button type="button" class="cur" data-cur="GBP" aria-pressed="true">£ UK</button>
-              <button type="button" class="cur" data-cur="INR" aria-pressed="false">₹ India</button>
+            <label class="est-label" for="currency">Currency</label>
+            <div class="select-wrap">
+              <select id="currency">
+                <option value="INR">Indian Rupee (INR ₹)</option>
+              </select>
             </div>
             <label class="est-label" for="budget">Monthly ad budget</label>
-            <output class="est-budget" id="budget-out" for="budget">£500</output>
-            <input type="range" id="budget" min="100" max="2000" step="50" value="500" />
-            <div class="est-range"><span id="range-min">£100</span><span id="range-max">£2,000</span></div>
+            <output class="est-budget" id="budget-out" for="budget">₹50,000</output>
+            <input type="range" id="budget" min="10000" max="200000" step="5000" value="50000" />
+            <div class="est-range"><span id="range-min">₹10,000</span><span id="range-max">₹2,00,000</span></div>
             <a href="#contact" class="btn magnetic" id="est-cta">Plan my campaign →</a>
           </div>
           <div class="est-results" aria-live="polite">

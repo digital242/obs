@@ -488,3 +488,15 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
 @media (prefers-reduced-motion: reduce) {
   .split .w { opacity: 1; transform: none; filter: none; }
 }
+
+/* Currency dropdown */
+.select-wrap { position: relative; margin: 6px 0 26px; }
+.select-wrap::after { content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; border-right: 2px solid #d4d6db; border-bottom: 2px solid #d4d6db; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.select-wrap select {
+  -webkit-appearance: none; appearance: none; width: 100%; font: inherit; font-weight: 700; font-size: .95rem; color: var(--ink);
+  padding: .8em 2.6em .8em 1em; border-radius: 12px; border: 1px solid var(--line-2); background: var(--bg); cursor: pointer;
+  text-overflow: ellipsis;
+}
+.select-wrap select:hover { border-color: rgba(255,255,255,.35); }
+.select-wrap select:focus { outline: none; border-color: #d4d6db; box-shadow: 0 0 0 3px rgba(212,214,219,.15); }
+.select-wrap option, .select-wrap optgroup { background: #111113; color: #f2f2f4; }

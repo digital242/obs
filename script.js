@@ -565,65 +565,143 @@ if (finePointer && !reduce) {
 }
 
 // ----- Budget estimator -----
-// Rates are averages from the case studies on this page.
-// UK: 4 campaigns, £1,057.53 spent, 212,116 reached, 406,247 views;
-//     results (RSVPs, offer clicks, website clicks & calls) 4,390 from £875.45.
-// India: Claramount, ₹63,501.77 spent, 2,745,881 reached, 3,983,761 views, 585 leads.
-const EST = {
-  GBP: { sym: '£', min: 100, max: 2000, step: 50, def: 500, reach: 212116 / 1057.53, views: 406247 / 1057.53, result: 4390 / 875.45,
-         label: 'Clicks, RSVPs & calls', note: 'Estimates use the average results of our UK restaurant and event campaigns on this page.' },
-  INR: { sym: '₹', min: 10000, max: 200000, step: 5000, def: 50000, reach: 2745881 / 63501.77, views: 3983761 / 63501.77, result: 585 / 63501.77,
-         label: 'Leads from forms', note: 'Estimates use the average results of our India lead campaign on this page.' }
+// Benchmarks are averages from the case studies on this page.
+// India (₹): Claramount, ₹63,501.77 spent, 2,745,881 reached, 3,983,761 views, 585 leads.
+// UK (£): 4 campaigns, £1,057.53 spent, 212,116 reached, 406,247 views;
+//         results (RSVPs, offer clicks, website clicks & calls) 4,390 from £875.45.
+// Every other currency is converted to £ and uses the UK benchmark.
+const BENCH = {
+  INR: { reach: 2745881 / 63501.77, views: 3983761 / 63501.77, result: 585 / 63501.77, label: 'Leads from forms' },
+  GBP: { reach: 212116 / 1057.53, views: 406247 / 1057.53, result: 4390 / 875.45, label: 'Clicks, RSVPs & calls' }
 };
-let curKey = 'GBP';
+
+// Approximate units per 1 US dollar. Replaced by live rates when they load.
+let RATES = {
+  AED:3.67,AFN:70,ALL:85,AMD:390,ANG:1.79,AOA:915,ARS:1200,AUD:1.53,AWG:1.79,AZN:1.7,BAM:1.68,BBD:2,BDT:122,BGN:1.68,
+  BHD:0.376,BIF:2950,BMD:1,BND:1.29,BOB:6.91,BRL:5.5,BSD:1,BTN:86,BWP:13.5,BYN:3.27,BZD:2,CAD:1.37,CDF:2850,CHF:0.8,
+  CLP:940,CNY:7.18,COP:4000,CRC:505,CUP:24,CVE:94.5,CZK:21.3,DJF:178,DKK:6.4,DOP:60,DZD:130,EGP:49.5,ERN:15,ETB:135,
+  EUR:0.86,FJD:2.25,FKP:0.74,GBP:0.74,GEL:2.72,GHS:10.5,GIP:0.74,GMD:72,GNF:8650,GTQ:7.68,GYD:209,HKD:7.85,HNL:26.2,
+  HTG:131,HUF:345,IDR:16300,ILS:3.4,INR:86,IQD:1310,IRR:42000,ISK:122,JMD:160,JOD:0.709,JPY:147,KES:129,KGS:87.4,
+  KHR:4010,KMF:423,KRW:1380,KWD:0.305,KYD:0.833,KZT:520,LAK:21600,LBP:89500,LKR:300,LRD:200,LSL:17.8,LYD:5.4,MAD:9,
+  MDL:17,MGA:4450,MKD:52.8,MMK:2100,MNT:3580,MOP:8.08,MRU:39.8,MUR:45.5,MVR:15.4,MWK:1735,MXN:18.7,MYR:4.22,MZN:63.9,
+  NAD:17.8,NGN:1530,NIO:36.8,NOK:10.1,NPR:137,NZD:1.67,OMR:0.385,PAB:1,PEN:3.55,PGK:4.1,PHP:56.5,PKR:283,PLN:3.65,
+  PYG:7900,QAR:3.64,RON:4.37,RSD:100,RUB:79,RWF:1440,SAR:3.75,SBD:8.3,SCR:14.5,SDG:600,SEK:9.6,SGD:1.28,SHP:0.74,
+  SLE:22.7,SOS:571,SRD:37,STN:21,SYP:13000,SZL:17.8,THB:32.5,TJS:9.6,TMT:3.5,TND:2.93,TOP:2.37,TRY:40,TTD:6.78,
+  TWD:29.5,TZS:2600,UAH:41.5,UGX:3580,USD:1,UYU:40,UZS:12600,VES:120,VND:26200,VUV:119,WST:2.75,XAF:564,XCD:2.7,
+  XOF:564,XPF:103,YER:241,ZAR:17.8,ZMW:23.5
+};
+let liveRates = false;
+const POPULAR = ['INR', 'GBP', 'USD', 'EUR', 'AED', 'AUD', 'CAD', 'SGD', 'SAR', 'NZD'];
+
+let curKey = 'INR';
 const range = document.getElementById('budget');
+const curSelect = document.getElementById('currency');
 const $ = id => document.getElementById(id);
-const nfmt = (n, c) => c === 'INR' ? Math.round(n).toLocaleString('en-IN') : Math.round(n).toLocaleString('en-GB');
+const curName = (() => {
+  try { const dn = new Intl.DisplayNames(['en'], { type: 'currency' }); return c => dn.of(c); }
+  catch { return c => c; }
+})();
+const symbolOf = c => {
+  try { return new Intl.NumberFormat('en', { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol' }).formatToParts(0).find(p => p.type === 'currency').value; }
+  catch { return c; }
+};
+const locale = c => c === 'INR' ? 'en-IN' : 'en-GB';
+const nfmt = (n, c = curKey) => Math.round(n).toLocaleString(locale(c));
+const money0 = (n, c = curKey) => {
+  try { return new Intl.NumberFormat(locale(c), { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0, minimumFractionDigits: 0 }).format(n); }
+  catch { return c + ' ' + nfmt(n, c); }
+};
+// Round to a "nice" number: 1, 2, 2.5 or 5 times a power of ten
+const nice = n => { const p = Math.pow(10, Math.floor(Math.log10(n))), f = n / p; return (f < 1.5 ? 1 : f < 2.25 ? 2 : f < 3.5 ? 2.5 : f < 7.5 ? 5 : 10) * p; };
+
+// Budget range for a currency: ₹ has its own; everything else mirrors £100–£2,000
+function rangeFor(c) {
+  if (c === 'INR') return { min: 10000, max: 200000, step: 5000, def: 50000 };
+  const k = RATES[c] / RATES.GBP;
+  const min = nice(100 * k), max = nice(2000 * k), step = nice(max / 40);
+  return { min, max, step, def: Math.round((500 * k) / step) * step || min };
+}
+
+function fillCurrencies() {
+  const codes = Object.keys(RATES).filter(c => /^[A-Z]{3}$/.test(c)).sort((a, b) => curName(a).localeCompare(curName(b)));
+  const opt = c => `<option value="${c}">${esc(curName(c))} (${c} ${esc(symbolOf(c))})</option>`;
+  curSelect.innerHTML =
+    `<optgroup label="Popular">${POPULAR.filter(c => RATES[c]).map(opt).join('')}</optgroup>` +
+    `<optgroup label="All currencies">${codes.map(opt).join('')}</optgroup>`;
+  curSelect.value = curKey;
+}
+
 const shown = { reach: 0, views: 0, result: 0 };
 let animId;
 
 function updateEstimate(animate = true) {
-  const c = EST[curKey], b = +range.value;
-  $('budget-out').textContent = c.sym + nfmt(b, curKey);
-  range.style.setProperty('--fill', `${((b - c.min) / (c.max - c.min)) * 100}%`);
-  const target = { reach: b * c.reach, views: b * c.views, result: b * c.result };
-  const maxT = { reach: c.max * c.reach, views: c.max * c.views, result: c.max * c.result };
-  ['reach', 'views', 'result'].forEach(k => { $('bar-' + k).style.width = `${(target[k] / maxT[k]) * 100}%`; });
-  $('est-result-label').textContent = c.label;
-  $('est-note').textContent = c.note + ' Real results depend on your offer, area and creative.';
-  $('est-cta').dataset.msg = `Hi, I'd like a campaign plan for a budget of about ${c.sym}${nfmt(b, curKey)} a month.`;
+  const b = +range.value;
+  const bench = curKey === 'INR' ? BENCH.INR : BENCH.GBP;
+  const base = curKey === 'INR' ? b : (b / RATES[curKey]) * RATES.GBP; // budget in ₹ or £
+  const r = rangeFor(curKey);
+  const baseMax = curKey === 'INR' ? r.max : (r.max / RATES[curKey]) * RATES.GBP;
+
+  $('budget-out').textContent = money0(b);
+  range.style.setProperty('--fill', `${((b - r.min) / (r.max - r.min)) * 100}%`);
+  const target = { reach: base * bench.reach, views: base * bench.views, result: base * bench.result };
+  ['reach', 'views', 'result'].forEach(k => { $('bar-' + k).style.width = `${(base / baseMax) * 100}%`; });
+  $('est-result-label').textContent = bench.label;
+  $('est-note').textContent =
+    curKey === 'INR' ? 'Estimates use the average results of our India lead campaign on this page.' :
+    curKey === 'GBP' ? 'Estimates use the average results of our UK restaurant and event campaigns on this page.' :
+    `Converted to £ at ${liveRates ? 'today’s' : 'approximate'} exchange rates and based on our UK campaign averages. Ad costs vary a lot from country to country.`;
+  $('est-note').textContent += ' Real results depend on your offer, area and creative.';
+  $('est-cta').dataset.msg = `Hi, I'd like a campaign plan for a budget of about ${money0(b)} (${curKey}) a month.`;
+
   cancelAnimationFrame(animId);
   const from = { ...shown }, t0 = performance.now(), dur = animate && !reduce ? 450 : 0;
   const tick = now => {
     const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
     ['reach', 'views', 'result'].forEach(key => {
       shown[key] = from[key] + (target[key] - from[key]) * e;
-      const v = shown[key], r = v >= 10000 ? 1000 : v >= 1000 ? 100 : 10;
-      $('est-' + key).textContent = '~' + nfmt(Math.round(v / r) * r, curKey);
+      const v = shown[key], rr = v >= 10000 ? 1000 : v >= 1000 ? 100 : 10;
+      $('est-' + key).textContent = '~' + nfmt(Math.round(v / rr) * rr);
     });
     if (k < 1) animId = requestAnimationFrame(tick);
   };
   animId = requestAnimationFrame(tick);
 }
 
-function setCurrency(key) {
-  curKey = key;
-  const c = EST[key];
-  Object.assign(range, { min: c.min, max: c.max, step: c.step });
-  range.value = c.def;
-  $('range-min').textContent = c.sym + nfmt(c.min, key);
-  $('range-max').textContent = c.sym + nfmt(c.max, key);
-  document.querySelectorAll('.cur').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cur === key)));
+function setCurrency(c, keepBudget = false) {
+  const prev = curKey, prevVal = +range.value;
+  curKey = c;
+  const r = rangeFor(c);
+  Object.assign(range, { min: r.min, max: r.max, step: r.step });
+  if (keepBudget && RATES[prev]) {
+    // keep roughly the same real budget when switching currency
+    const v = (prevVal / RATES[prev]) * RATES[c];
+    range.value = Math.min(r.max, Math.max(r.min, Math.round(v / r.step) * r.step));
+  } else range.value = r.def;
+  $('range-min').textContent = money0(r.min);
+  $('range-max').textContent = money0(r.max);
+  curSelect.value = c;
   updateEstimate();
 }
 
-document.querySelectorAll('.cur').forEach(b => b.addEventListener('click', () => setCurrency(b.dataset.cur)));
+curSelect.addEventListener('change', () => setCurrency(curSelect.value, true));
 range.addEventListener('input', () => updateEstimate());
 $('est-cta').addEventListener('click', e => {
   const ta = document.querySelector('#contact-form textarea');
   if (ta && !ta.value.trim()) ta.value = e.currentTarget.dataset.msg;
 });
-setCurrency('GBP');
+fillCurrencies();
+setCurrency('INR');
+
+// Live exchange rates (free, no key). Falls back to the table above if offline.
+fetch('https://open.er-api.com/v6/latest/USD')
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => {
+    if (d.result !== 'success' || !d.rates || !d.rates.GBP || !d.rates.INR) return;
+    RATES = d.rates; liveRates = true;
+    fillCurrencies();
+    const v = +range.value; setCurrency(curKey); range.value = v; updateEstimate(false);
+  })
+  .catch(() => {});
 
 // ----- Hero words animate in -----
 requestAnimationFrame(() => document.body.classList.add('loaded'));
