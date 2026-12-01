@@ -214,8 +214,8 @@ const REELS = [
   { title: 'Christmas greeting', metric: '2.8K views', note: 'Small reminder ad for Indiawaale', category: 'Brand & hiring', url: 'https://www.instagram.com/reel/DRcXHlbAjcW/' }
 ];
 
-const WHATSAPP = '919322867229';
-const EMAIL = 'yashwantnrathod@gmail.com';
+const WHATSAPP = '919321608240';
+const EMAIL = 'obestudio.info@gmail.com';
 
 // ===== Helpers =====
 const fmt = n => n.toLocaleString('en-GB');
@@ -231,7 +231,7 @@ const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;
 function renderResults() {
   const grid = document.getElementById('results-grid');
   grid.innerHTML = CASE_STUDIES.map(c => `
-    <button type="button" class="result-card spot tilt" data-id="${c.id}" aria-haspopup="dialog">
+    <button type="button" class="result-card" data-id="${c.id}" aria-haspopup="dialog">
       <div class="result-top">
         <span class="badge">${esc(c.client)}</span>
         <span class="date">${esc(c.dates)}</span>
@@ -246,7 +246,7 @@ function renderResults() {
       <span class="more">See full case study →</span>
     </button>
   `).join('') + `
-    <a href="#contact" class="result-card result-cta spot">
+    <a href="#contact" class="result-card result-cta">
       <img src="assets/logo.png" alt="" width="70" height="91" />
       <h3>Your brand next?</h3>
       <p class="goal">Get a free review of your ads and a simple plan to bring in more customers.</p>
@@ -351,7 +351,7 @@ function renderFilters() {
 function renderReels() {
   const list = REELS.filter(r => activeCategory === 'All' || r.category === activeCategory);
   document.getElementById('reels-grid').innerHTML = list.map(r => `
-    <a class="reel spot" href="${r.url}" target="_blank" rel="noopener" aria-label="Watch ${esc(r.title)} on Instagram">
+    <a class="reel" href="${r.url}" target="_blank" rel="noopener" aria-label="Watch ${esc(r.title)} on Instagram">
       <div class="reel-cover">
         <span class="tag">${esc(r.category)}</span>
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
@@ -447,122 +447,7 @@ renderFilters();
 renderReels();
 renderWatch();
 
-// ===== Reveal on scroll =====
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const revealEls = document.querySelectorAll('.reveal, .result-card');
-if ('IntersectionObserver' in window && !reduce) {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, { threshold: 0.12 });
-  revealEls.forEach(el => { el.classList.add('reveal'); io.observe(el); });
-} else {
-  revealEls.forEach(el => el.classList.add('in'));
-}
-
-// ===== Count-up stats =====
-const statEls = document.querySelectorAll('.stats [data-count]');
-if ('IntersectionObserver' in window && !reduce) {
-  const so = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      const el = en.target; so.unobserve(el);
-      const target = parseFloat(el.dataset.count), dec = String(el.dataset.count).includes('.') ? 1 : 0;
-      const suffix = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
-      const tick = now => {
-        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        const v = target * e;
-        el.textContent = (dec ? v.toFixed(1) : Math.round(v).toLocaleString('en-GB')) + suffix;
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-  }, { threshold: 0.5 });
-  statEls.forEach(el => so.observe(el));
-}
-
-
-// ===================================================================
-// ===== Engagement layer ============================================
-// ===================================================================
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-// ----- Scroll progress + floating WhatsApp -----
-const bar = document.getElementById('progress-bar');
-const floatWa = document.getElementById('float-wa');
-function onScroll() {
-  const h = document.documentElement;
-  const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
-  bar.style.transform = `scaleX(${p})`;
-  floatWa.classList.toggle('show', h.scrollTop > 700);
-}
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
-// ----- Rotating word in hero -----
-const rot = document.getElementById('rotator');
-const words = ['restaurants', 'events', 'local brands', 'cafés & bars', 'new launches'];
-let wi = 0;
-if (!reduce) setInterval(() => {
-  rot.classList.add('out');
-  setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove('out'); }, 300);
-}, 2400);
-
-// ----- Spotlight glow that follows the mouse on cards -----
-document.addEventListener('pointermove', e => {
-  const el = e.target.closest && e.target.closest('.spot');
-  if (!el) return;
-  const r = el.getBoundingClientRect();
-  el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-  el.style.setProperty('--my', `${e.clientY - r.top}px`);
-}, { passive: true });
-
-if (finePointer && !reduce) {
-  // ----- Custom cursor -----
-  const cur = document.getElementById('cursor');
-  let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
-  document.body.classList.add('has-cursor');
-  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; cur.classList.add('on'); }, { passive: true });
-  document.addEventListener('pointerleave', () => cur.classList.remove('on'));
-  document.addEventListener('pointerover', e => {
-    const t = e.target.closest('a, button, input[type=range], .result-card, .reel');
-    cur.classList.toggle('big', !!t);
-    cur.dataset.label = t && (t.matches('.reel, .watch-poster') ? 'Play' : t.matches('.result-card:not(.result-cta)') ? 'Open' : '') || '';
-  });
-  (function loop() {
-    cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
-    cur.style.transform = `translate(${cx}px, ${cy}px)`;
-    requestAnimationFrame(loop);
-  })();
-
-  // ----- Hero logo follows the mouse -----
-  const logo = document.getElementById('hero-logo');
-  const hero = document.querySelector('.hero');
-  hero.addEventListener('pointermove', e => {
-    const r = hero.getBoundingClientRect();
-    const dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
-    logo.style.transform = `perspective(800px) rotateY(${dx * 22}deg) rotateX(${-dy * 18}deg) translate(${dx * 20}px, ${dy * 14}px)`;
-  });
-  hero.addEventListener('pointerleave', () => { logo.style.transform = ''; });
-
-  // ----- 3D tilt on result cards -----
-  document.querySelectorAll('.tilt').forEach(card => {
-    card.addEventListener('pointermove', e => {
-      const r = card.getBoundingClientRect();
-      const dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(900px) rotateY(${dx * 8}deg) rotateX(${-dy * 8}deg) translateY(-4px)`;
-    });
-    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-  });
-
-  // ----- Magnetic buttons -----
-  document.querySelectorAll('.magnetic, .main-nav .btn').forEach(b => {
-    b.addEventListener('pointermove', e => {
-      const r = b.getBoundingClientRect();
-      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
-    });
-    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-  });
-}
+const reduce = true; // site is intentionally static
 
 // ----- Budget estimator -----
 // Benchmarks are averages from the case studies on this page.
@@ -575,7 +460,7 @@ const BENCH = {
   GBP: { reach: 212116 / 1057.53, views: 406247 / 1057.53, result: 4390 / 875.45, label: 'Clicks, RSVPs & calls' }
 };
 
-// Approximate units per 1 US dollar. Replaced by live rates when they load.
+// Approximate units per 1 US dollar (fixed table, no online lookup).
 let RATES = {
   AED:3.67,AFN:70,ALL:85,AMD:390,ANG:1.79,AOA:915,ARS:1200,AUD:1.53,AWG:1.79,AZN:1.7,BAM:1.68,BBD:2,BDT:122,BGN:1.68,
   BHD:0.376,BIF:2950,BMD:1,BND:1.29,BOB:6.91,BRL:5.5,BSD:1,BTN:86,BWP:13.5,BYN:3.27,BZD:2,CAD:1.37,CDF:2850,CHF:0.8,
@@ -590,7 +475,6 @@ let RATES = {
   TWD:29.5,TZS:2600,UAH:41.5,UGX:3580,USD:1,UYU:40,UZS:12600,VES:120,VND:26200,VUV:119,WST:2.75,XAF:564,XCD:2.7,
   XOF:564,XPF:103,YER:241,ZAR:17.8,ZMW:23.5
 };
-let liveRates = false;
 const POPULAR = ['INR', 'GBP', 'USD', 'EUR', 'AED', 'AUD', 'CAD', 'SGD', 'SAR', 'NZD'];
 
 let curKey = 'INR';
@@ -649,7 +533,7 @@ function updateEstimate(animate = true) {
   $('est-note').textContent =
     curKey === 'INR' ? 'Estimates use the average results of our India lead campaign on this page.' :
     curKey === 'GBP' ? 'Estimates use the average results of our UK restaurant and event campaigns on this page.' :
-    `Converted to £ at ${liveRates ? 'today’s' : 'approximate'} exchange rates and based on our UK campaign averages. Ad costs vary a lot from country to country.`;
+    `Converted to £ at approximate exchange rates and based on our UK campaign averages. Ad costs vary a lot from country to country.`;
   $('est-note').textContent += ' Real results depend on your offer, area and creative.';
   $('est-cta').dataset.msg = `Hi, I'd like a campaign plan for a budget of about ${money0(b)} (${curKey}) a month.`;
 
@@ -692,16 +576,4 @@ $('est-cta').addEventListener('click', e => {
 fillCurrencies();
 setCurrency('INR');
 
-// Live exchange rates (free, no key). Falls back to the table above if offline.
-fetch('https://open.er-api.com/v6/latest/USD')
-  .then(r => r.ok ? r.json() : Promise.reject())
-  .then(d => {
-    if (d.result !== 'success' || !d.rates || !d.rates.GBP || !d.rates.INR) return;
-    RATES = d.rates; liveRates = true;
-    fillCurrencies();
-    const v = +range.value; setCurrency(curKey); range.value = v; updateEstimate(false);
-  })
-  .catch(() => {});
 
-// ----- Hero words animate in -----
-requestAnimationFrame(() => document.body.classList.add('loaded'));
